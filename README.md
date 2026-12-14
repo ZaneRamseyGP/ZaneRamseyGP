@@ -1,6 +1,6 @@
 # Hi, I’m Zane
 
-I build software with **GPT-6.3 Astra** as my primary coding partner. I’m interested in the whole trip from “could this work?” to a change someone else can run, review and maintain.
+I build software with **GPT Astra** as my primary coding partner. I’m interested in the whole trip from “could this work?” to a change someone else can run, review and maintain.
 
 I bring the problem, set priorities and decide what’s ready to submit. Astra can take on substantial engineering work, from tracing a request across an unfamiliar codebase to implementing a feature across the interface, API and database, then running tests and iterating on failures.
 
