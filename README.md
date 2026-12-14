@@ -39,10 +39,11 @@ A native settings app built with **C++ and Qt Quick**. Search for a control, pre
 
 ### Upstream contributions
 
-I work on Linux desktop bugs that are easy to miss on a single machine. These pull requests include the reproduction steps and test results.
+I use repeatable tests to track down bugs in desktop tools and the libraries behind them. Each pull request links the change to a way to reproduce it.
 
 | Project | What went wrong | How I checked the fix |
 | --- | --- | --- |
+| [go-yaml #551](https://github.com/yaml/go-yaml/pull/551) | The scanner repeatedly copied queued tokens while reading large JSON files. | On a single line of JSON with 40,000 records, median peak memory fell from 722 to 350 MiB with identical output. |
 | [Flameshot #5104](https://github.com/flameshot-org/flameshot/pull/5104) | At 2× scaling, an 80×60 crop returned the whole desktop. | Compared exported pixels with a patterned screen at six scale factors. |
 | [Waybar #5563](https://github.com/Alexays/Waybar/pull/5563) | Converting the one-time update interval to nanoseconds overflowed a signed integer. | Reproduced it with a sanitizer and counted updates before and after a signal. |
 | [Omarchy Speedtest #18](https://github.com/omacom/omarchy-speedtest/pull/18) | One stalled upload could discard measurements from seven ready connections. | Stalled a local server during warm-up and compared the reported totals with the bytes received. |
