@@ -1,6 +1,22 @@
 # Hi, I’m Zane
 
-I build Linux desktop tools for [Omarchy](https://omarchy.org/). I’m interested in how much you can do without leaving your workspace, from changing a window layout to figuring out why your laptop feels slow.
+I build the Linux desktop tools I wish existed and contribute fixes to open-source projects. I like bugs you can see but can’t immediately explain, like [a small screenshot selection that captured the entire desktop](https://github.com/flameshot-org/flameshot/pull/5104).
+
+## What I can help with
+
+| Area | Skills and examples |
+| --- | --- |
+| Desktop applications | C++, Qt Quick, QML, JavaScript, interface animation, GLSL shaders and multilingual interfaces |
+| Linux integration | Omarchy, Hyprland, systemd, hardware monitoring and desktop plugins |
+| Automation and tooling | Python, shell scripting, CMake, [command-line interfaces](https://github.com/ZaneRamseyGP/omarchy-settings/blob/main/src/cli.cpp) and JSON output |
+| Debugging and testing | [Automated tests](https://github.com/ZaneRamseyGP/omarchy-settings/tree/main/tests), sanitizer diagnostics, pixel comparisons, network stalls and regression testing |
+| Technical communication | Reproducible bug reports, installation guides, captioned walkthroughs and transcripts |
+
+## How I contribute with AI
+
+I plan to use **GPT-6.3 Astra** as my primary coding assistant. I can use it to trace unfamiliar code, turn a screen recording into steps to reproduce a bug, compare fixes, draft patches and write regression tests.
+
+I’m responsible for what I submit. My goal is to make each change easy to review by explaining what broke, why the fix works, what I tested locally and what still needs checking. If a bug depends on hardware I don’t have, I’ll say so and include a way for someone who does to verify the fix.
 
 ## [Omarchy Settings](https://github.com/ZaneRamseyGP/omarchy-settings)
 
