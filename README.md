@@ -1,24 +1,35 @@
 # Hi, I’m Zane
 
-I build the Linux desktop tools I wish existed and contribute fixes to open-source projects. I like bugs you can see but can’t immediately explain, like [a small screenshot selection that captured the entire desktop](https://github.com/flameshot-org/flameshot/pull/5104).
+I build software with **GPT-6.3 Astra** as my primary coding partner. I’m interested in the whole trip from “could this work?” to a change someone else can run, review and maintain.
 
-## What I can help with
+I bring the problem, set priorities and decide what’s ready to submit. Astra can take on substantial engineering work, from tracing a request across an unfamiliar codebase to implementing a feature across the interface, API and database, then running tests and iterating on failures.
 
-| Area | Skills and examples |
+## What we can take on together
+
+These are projects I’m open to tackling with Astra. You’ll find examples of work I’ve already shipped or proposed below.
+
+| Area | What I can help deliver |
 | --- | --- |
-| Desktop applications | C++, Qt Quick, QML, JavaScript, interface animation, GLSL shaders and multilingual interfaces |
-| Linux integration | Omarchy, Hyprland, systemd, hardware monitoring and desktop plugins |
-| Automation and tooling | Python, shell scripting, CMake, [command-line interfaces](https://github.com/ZaneRamseyGP/omarchy-settings/blob/main/src/cli.cpp) and JSON output |
-| Debugging and testing | [Automated tests](https://github.com/ZaneRamseyGP/omarchy-settings/tree/main/tests), sanitizer diagnostics, pixel comparisons, network stalls and regression testing |
-| Technical communication | Reproducible bug reports, installation guides, captioned walkthroughs and transcripts |
+| Web and mobile | Responsive React and TypeScript apps, accessible interfaces, mobile prototypes and browser tests |
+| Backend and databases | Python, Go or Node.js services, REST APIs, authentication, PostgreSQL migrations and query tuning |
+| AI applications | Document search with source citations, tool integrations, agent workflows and evaluations built from real examples |
+| Data and automation | Scripts that replace repetitive work, data imports, validation, dashboards and scheduled reports |
+| Desktop and systems | C++, Rust, Qt Quick, QML, Linux integrations, command-line tools and performance profiling |
+| Developer infrastructure | Docker environments, GitHub Actions, build automation, release checks and rollback plans |
+| Maintenance and testing | Dependency upgrades, refactoring, regression tests, code review and debugging from logs or screen recordings |
+| Design and documentation | Interactive prototypes, motion design, architecture diagrams, API guides and captioned walkthroughs |
 
-## How I contribute with AI
+## What you can expect from me
 
-I plan to use **GPT-6.3 Astra** as my primary coding assistant. I can use it to trace unfamiliar code, turn a screen recording into steps to reproduce a bug, compare fixes, draft patches and write regression tests.
+I take responsibility for what I submit. For a larger change, I’ll start by agreeing on what success looks like and identifying the smallest useful version we can test. I’ll follow the project’s AI contribution policy and explain where Astra helped.
 
-I’m responsible for what I submit. My goal is to make each change easy to review by explaining what broke, why the fix works, what I tested locally and what still needs checking. If a bug depends on hardware I don’t have, I’ll say so and include a way for someone who does to verify the fix.
+For a bug fix, I want a reviewer to be able to reproduce the failure, run the same check after the patch and see what changed. I’ll distinguish tests I ran from checks that still need another machine, service or pair of eyes.
 
-## [Omarchy Settings](https://github.com/ZaneRamseyGP/omarchy-settings)
+**Have an issue in mind?** A link, a short description of what you expected and an example of what happened are enough to start a conversation.
+
+## Selected work
+
+### [Omarchy Settings](https://github.com/ZaneRamseyGP/omarchy-settings)
 
 A native settings app built with **C++ and Qt Quick**. Search for a control, preview a theme, or compare window layouts before choosing one. The interface is available in English, Danish, and Arabic.
 
@@ -26,7 +37,7 @@ A native settings app built with **C++ and Qt Quick**. Search for a control, pre
 
 [Watch the six captioned tutorials](https://zaneramseygp.github.io/omarchy-settings/) · [Read the transcripts](https://github.com/ZaneRamseyGP/omarchy-settings/tree/main/docs/tutorials) · [Browse the source](https://github.com/ZaneRamseyGP/omarchy-settings)
 
-## Upstream contributions
+### Upstream contributions
 
 I work on Linux desktop bugs that are easy to miss on a single machine. These pull requests include the reproduction steps and test results.
 
@@ -38,12 +49,12 @@ I work on Linux desktop bugs that are easy to miss on a single machine. These pu
 
 [Browse open proposals](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AZaneRamseyGP+is%3Aopen)
 
-## Two tools for the top bar
+### Two tools for the top bar
 
 **[Control Center](https://github.com/ZaneRamseyGP/omarchy-control-center)** puts Wi-Fi, audio, brightness, and USB link speeds in one panel. My favorite detail is the opening motion. Click halfway through and the panel folds back up from that exact point. [Watch the 37-second walkthrough](https://github.com/ZaneRamseyGP/omarchy-control-center#readme).
 
 **[System Health](https://github.com/ZaneRamseyGP/omarchy-health)** is a Python widget for checking memory pressure, CPU temperature, disk space, and failed services. It stops sampling when you close it. Missing readings appear as a dash so you can tell them apart from a real zero. [See how each reading is calculated and how to run the tests](https://github.com/ZaneRamseyGP/omarchy-health#readme).
 
-## Feedback
+### Feedback
 
 These are independent community projects. If something behaves differently on your machine, open an issue in the project’s repository. Your Omarchy version, what you tried, and what happened will help me reproduce it.
