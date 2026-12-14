@@ -10,6 +10,18 @@ A native settings app built with **C++ and Qt Quick**. Search for a control, pre
 
 [Watch the six captioned tutorials](https://zaneramseygp.github.io/omarchy-settings/) · [Read the transcripts](https://github.com/ZaneRamseyGP/omarchy-settings/tree/main/docs/tutorials) · [Browse the source](https://github.com/ZaneRamseyGP/omarchy-settings)
 
+## Upstream contributions
+
+I work on Linux desktop bugs that are easy to miss on a single machine. These pull requests include the reproduction steps and test results.
+
+| Project | What went wrong | How I checked the fix |
+| --- | --- | --- |
+| [Flameshot #5104](https://github.com/flameshot-org/flameshot/pull/5104) | At 2× scaling, an 80×60 crop returned the whole desktop. | Compared exported pixels with a patterned screen at six scale factors. |
+| [Waybar #5563](https://github.com/Alexays/Waybar/pull/5563) | Converting the one-time update interval to nanoseconds overflowed a signed integer. | Reproduced it with a sanitizer and counted updates before and after a signal. |
+| [Omarchy Speedtest #18](https://github.com/omacom/omarchy-speedtest/pull/18) | One stalled upload could discard measurements from seven ready connections. | Stalled a local server during warm-up and compared the reported totals with the bytes received. |
+
+[Browse open proposals](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AZaneRamseyGP+is%3Aopen)
+
 ## Two tools for the top bar
 
 **[Control Center](https://github.com/ZaneRamseyGP/omarchy-control-center)** puts Wi-Fi, audio, brightness, and USB link speeds in one panel. My favorite detail is the opening motion. Click halfway through and the panel folds back up from that exact point. [Watch the 37-second walkthrough](https://github.com/ZaneRamseyGP/omarchy-control-center#readme).
