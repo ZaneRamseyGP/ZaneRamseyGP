@@ -44,7 +44,10 @@ I use repeatable tests to track down bugs in desktop tools and the libraries beh
 | Project | What went wrong | How I checked the fix |
 | --- | --- | --- |
 | [go-yaml #551](https://github.com/yaml/go-yaml/pull/551) | The scanner repeatedly copied queued tokens while reading large JSON files. | On a single line of JSON with 40,000 records, median peak memory fell from 722 to 350 MiB with identical output. |
+| [esbuild #4692](https://github.com/evanw/esbuild/pull/4692) | Reading a source map could drop the last directory or hostname from `sourceRoot`. | Checked 336 conversions. The patch corrected 144 paths and preserved the other map fields. |
+| [Waybar #5568](https://github.com/Alexays/Waybar/pull/5568) | A background window changing its title kept refreshing the focused window label. | Across five paired runs, 180 background changes triggered zero label updates. All 180 foreground changes still appeared in each run. |
 | [Flameshot #5104](https://github.com/flameshot-org/flameshot/pull/5104) | At 2× scaling, an 80×60 crop returned the whole desktop. | Compared exported pixels with a patterned screen at six scale factors. |
+| [Bubbles #1135](https://github.com/charmbracelet/bubbles/pull/1135) | Searching wrapped text could leave the selected match offscreen. | Checked 100,000 generated layouts with different widths, borders, gutters and scroll positions. |
 | [Waybar #5563](https://github.com/Alexays/Waybar/pull/5563) | Converting the one-time update interval to nanoseconds overflowed a signed integer. | Reproduced it with a sanitizer and counted updates before and after a signal. |
 | [Omarchy Speedtest #18](https://github.com/omacom/omarchy-speedtest/pull/18) | One stalled upload could discard measurements from seven ready connections. | Stalled a local server during warm-up and compared the reported totals with the bytes received. |
 
