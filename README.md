@@ -1,29 +1,31 @@
-![Zane Ramsey. Make the machine feel like yours. Linux desktop, local AI, and open source.](assets/profile-banner.svg)
+![Zane Ramsey. The work starts after the demo. Omarchy, local AI, and the fixes that keep both running.](assets/profile-banner.svg)
 
-I build tools for people who like to make their computers their own. Most of my work starts on the Linux desktop and follows the problem wherever it leads.
+I’m Zane, a follower of Jesus, a husband, and a software and web developer in Cincinnati. I build small tools for the computers I use, test AI on hardware I can get my hands on, and send fixes upstream when I find a problem worth solving.
 
-## Start here
+[Follow my experiments on X](https://x.com/ZaneRamseyGP) · [Browse my merged pull requests](https://github.com/search?q=is%3Apr+is%3Amerged+author%3AZaneRamseyGP&type=pullrequests)
 
-### Omarchy Settings
+## Things I built for my own desktop
 
-A native settings app for Omarchy, built in C++ and Qt Quick. Search for a control, preview a theme, or compare window layouts before picking one. The interface supports English, Danish, and Arabic.
+### Omarchy Control Center
 
-[Source and installation](https://github.com/ZaneRamseyGP/omarchy-settings) · [Six captioned walkthroughs](https://zaneramseygp.github.io/omarchy-settings/)
+I wanted one button for Wi-Fi, audio, brightness, and the other controls I use all day. I ended up spending the most time on the half second it takes to open. The panel unfurls like a sheet of glass, and a second click reverses the motion from wherever it is.
 
-<a href="https://zaneramseygp.github.io/omarchy-settings/"><img src="https://raw.githubusercontent.com/ZaneRamseyGP/omarchy-settings/main/docs/overview.png" width="560" alt="Omarchy Settings previewing the Everyday window layout"></a>
+[Source and installation](https://github.com/ZaneRamseyGP/omarchy-control-center) · [37-second walkthrough](https://github.com/user-attachments/assets/c8aa8817-2920-4459-9a6b-e4dd9fd15eab) · [The original X demo](https://x.com/ZaneRamseyGP/status/2132237634843869570)
 
-## On my desktop
+- **Omarchy Settings** is a native C++ and Qt Quick app for searching settings and previewing themes and window layouts before applying them. [Source](https://github.com/ZaneRamseyGP/omarchy-settings) · [Six captioned tutorials](https://zaneramseygp.github.io/omarchy-settings/)
+- **System Health** puts memory pressure, CPU temperature, disk space, and failed services a click away. It stops sampling when the panel closes. [Source](https://github.com/ZaneRamseyGP/omarchy-health)
 
-- **Control Center** unfolds from the top bar with Wi-Fi, audio, brightness, and USB link speeds. The panel reverses mid-animation when you click again. [Watch the walkthrough](https://github.com/ZaneRamseyGP/omarchy-control-center#readme)
-- **System Health** puts memory pressure, CPU temperature, disk space, and failed services a click away. It stops sampling when you close it. [See how it works](https://github.com/ZaneRamseyGP/omarchy-health)
-- **Opensky for Omarchy** is my adaptation of Opensky for Apple Silicon, with on-device speech and a Wayland companion panel. [Explore the fork](https://github.com/ZaneRamseyGP/opensky/tree/opensky-local)
+## Local AI on real hardware
 
-## Upstream fixes
+I’m interested in what makes an agent useful on the machine I already own. Can I keep speech on-device? Can I see what the agent is doing? What happens when the machine runs out of memory?
 
-- **Omarchy MLX** can resume from quantized prompt caches with the right sliding-window state. [Merged PR](https://github.com/joshuaswarren/omarchy-mlx/pull/3116)
-- **Omarchy MLX** keeps chat usable when memory pressure prevents the context from growing. [Merged PR](https://github.com/joshuaswarren/omarchy-mlx/pull/3099)
-- **Omarchy Speedtest** can finish measuring on ready connections when one upload stalls during setup. [Merged PR](https://github.com/omacom/omarchy-speedtest/pull/18)
+- **Opensky for Omarchy** adapts Opensky for Apple Silicon with on-device speech and a Wayland companion panel. [Fork and feature guide](https://github.com/ZaneRamseyGP/opensky/tree/opensky-local)
+- **Omarchy MLX** now keeps chat usable when memory pressure prevents context growth, and restores the correct sliding-window state when resuming quantized prompt caches. [Memory-pressure fix](https://github.com/joshuaswarren/omarchy-mlx/pull/3099) · [Prompt-cache fix](https://github.com/joshuaswarren/omarchy-mlx/pull/3116)
 
-[See all merged pull requests](https://github.com/search?q=is%3Apr+is%3Amerged+author%3AZaneRamseyGP&type=pullrequests)
+## How I check the work
 
-I work with GPT Astra and take responsibility for what I submit. For fixes, I try to leave a test someone else can run.
+A demo gets me interested. A test I can run again tells me whether the change holds up. For Omarchy Speedtest, I stalled one upload during setup and checked that the ready connections could still produce a measurement. [Merged patch and test notes](https://github.com/omacom/omarchy-speedtest/pull/18)
+
+I work with GPT Astra and take responsibility for what I submit. My usual handoff is a way to reproduce the problem, a test that exercises the fix, and a note about anything I couldn’t verify.
+
+[On maintaining software after the demo](https://x.com/ZaneRamseyGP/status/2137643036095959171) · [On measuring agents by the work that survives review](https://x.com/ZaneRamseyGP/status/2137884188728525225)
