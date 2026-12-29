@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Zane Ramsey — Make the machine feel like yours.</title>
+  <desc id="desc">A dark mint and lilac banner with a desktop settings panel connected to an Apple Silicon inference chip. A signal travels between the two.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#112021"/>
+      <stop offset="0.53" stop-color="#10181d"/>
+      <stop offset="1" stop-color="#1b1830"/>
+    </linearGradient>
+    <linearGradient id="signal">
+      <stop stop-color="#a0f4d7"/>
+      <stop offset="1" stop-color="#c7b5ff"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="#a0f4d7" stroke-opacity=".11"/>
+    </pattern>
+    <clipPath id="frame"><rect width="960" height="300" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .signal { stroke-dasharray: 30 594; stroke-dashoffset: -40; }
+    .cursor { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .signal { animation: travel 6s linear infinite; }
+      .cursor { animation: blink 2.4s ease-in-out infinite; }
+      .slider { animation: adjust 6s ease-in-out infinite; }
+    }
+    @keyframes travel { to { stroke-dashoffset: -664; } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
+    @keyframes adjust { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+  </style>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="300" fill="url(#panel)"/>
+    <rect x="548" width="412" height="300" fill="url(#grid)"/>
+    <path d="M548 0v300M0 238h960" stroke="#839ca2" stroke-opacity=".23"/>
+    <rect x=".75" y=".75" width="958.5" height="298.5" rx="17.25" fill="none" stroke="#91abae" stroke-opacity=".42" stroke-width="1.5"/>
+  </g>
+
+  <g font-family="ui-monospace, Menlo, Consolas, monospace">
+    <circle cx="52" cy="49" r="4" fill="#a0f4d7"/>
+    <text x="67" y="54" fill="#b4d2ce" font-size="16" letter-spacing="3">ZANE RAMSEY</text>
+  </g>
+  <g fill="#f4faf8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="54" letter-spacing="-2.5">
+    <text x="44" y="125">Make the machine</text>
+    <text x="44" y="184" fill="#a0f4d7">feel like yours.</text>
+  </g>
+
+  <g fill="none" stroke-linejoin="round">
+    <path d="M693 103H752V129H804M859 181V216H653V181" stroke="#769891" stroke-width="1.6" stroke-opacity=".58"/>
+    <path d="M693 103H752V129H804" stroke="url(#signal)" stroke-width="3" stroke-linecap="round" pathLength="624" class="signal"/>
+    <path d="M859 181V216H653V181" stroke="url(#signal)" stroke-width="3" stroke-linecap="round" pathLength="624" class="signal"/>
+    <rect x="583" y="56" width="144" height="126" rx="12" fill="#122324" stroke="#8ed4bf" stroke-width="1.5"/>
+    <path d="M583 83H727" stroke="#416761"/>
+    <rect x="803" y="96" width="111" height="87" rx="11" fill="#201d34" stroke="#b8a7ef" stroke-width="1.5"/>
+    <rect x="824" y="114" width="69" height="51" rx="5" fill="#312748" stroke="#7766a3"/>
+    <path d="M817 96v-9m17 9v-9m17 9v-9m17 9v-9m17 9v-9m15 9v-9M817 183v9m17-9v9m17-9v9m17-9v9m17-9v9m15-9v9" stroke="#9e89d2"/>
+    <path d="M602 108h104m-104 24h104m-104 24h104" stroke="#426962" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="#a0f4d7">
+    <circle cx="599" cy="70" r="2.8"/>
+    <circle cx="610" cy="70" r="2.8" opacity=".6"/>
+    <circle cx="621" cy="70" r="2.8" opacity=".35"/>
+    <circle class="slider" cx="645" cy="108" r="5"/>
+    <circle cx="681" cy="132" r="5"/>
+    <circle cx="624" cy="156" r="5"/>
+  </g>
+  <text x="858.5" y="145" text-anchor="middle" fill="#e9e0ff" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">MLX</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" letter-spacing="1.6">
+    <text x="46" y="274" fill="#b6d1cc">LINUX DESKTOP</text>
+    <text x="237" y="274" fill="#b6d1cc">LOCAL AI</text>
+    <text x="374" y="274" fill="#b6d1cc">OPEN SOURCE</text>
+    <rect class="cursor" x="880" y="261" width="13" height="15" rx="2" fill="#c7b5ff"/>
+  </g>
+</svg>
