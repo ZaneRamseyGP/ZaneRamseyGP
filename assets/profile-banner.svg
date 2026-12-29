@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 410" width="1120" height="410" role="img" aria-labelledby="title desc">
-  <title id="title">Zane Ramsey — The work starts after the demo.</title>
+  <title id="title">Zane Ramsey, open-source developer</title>
   <desc id="desc">An Omarchy-inspired glass panel unfolds from a top bar. A status console underneath lights up as a regression check runs. Links to the projects and tests are below the banner.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1">
@@ -45,6 +45,7 @@
   <style>
     .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
     .display { font: 740 67px system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -3.5px; }
+    .field { font-size: 43px; letter-spacing: -1.6px; }
     .glass-sheet { transform-origin: 957px 72px; }
     .scroll-light { opacity: 0; }
     .meter { transform-origin: 706px 168px; }
@@ -95,15 +96,14 @@
     <g class="mono" font-size="15" letter-spacing="2.7" fill="#d8d2e7">
       <rect x="47" y="49" width="37" height="24" rx="5" fill="#202d37" stroke="#687c87"/>
       <text x="65.5" y="66" fill="#b7f6dd" text-anchor="middle" letter-spacing="0">ZR</text>
-      <text x="97" y="67">ZANE RAMSEY</text>
     </g>
     <g class="display">
-      <text x="45" y="161" fill="#fff8ed">The work starts</text>
-      <text x="45" y="236" fill="url(#ink)">after the demo.</text>
+      <text x="45" y="161" fill="#fff8ed">Zane Ramsey</text>
+      <text class="field" x="48" y="223" fill="url(#ink)">Open-source developer</text>
     </g>
     <g fill="#ccd3e2" font-family="system-ui, sans-serif" font-size="20">
-      <text x="49" y="282">Linux desktop tools.</text>
-      <text x="49" y="313">Upstream fixes that come with tests.</text>
+      <text x="49" y="282">Linux desktop · Developer tools</text>
+      <text x="49" y="313">Systems performance · Local AI</text>
     </g>
     <path d="M48 347H468" stroke="#a9adce" stroke-opacity=".26"/>
     <text class="mono" x="49" y="378" fill="#b9b0ce" font-size="16" letter-spacing=".7">@ZaneRamseyGP</text>
