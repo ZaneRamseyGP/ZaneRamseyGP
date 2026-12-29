@@ -101,9 +101,9 @@
       <text x="45" y="161" fill="#fff8ed">The work starts</text>
       <text x="45" y="236" fill="url(#ink)">after the demo.</text>
     </g>
-    <g fill="#ccd3e2" font-family="system-ui, sans-serif" font-size="22">
-      <text x="49" y="282">I build for Omarchy and</text>
-      <text x="49" y="313">run AI on my M1 Max.</text>
+    <g fill="#ccd3e2" font-family="system-ui, sans-serif" font-size="20">
+      <text x="49" y="282">Linux desktop tools.</text>
+      <text x="49" y="313">Upstream fixes that come with tests.</text>
     </g>
     <path d="M48 347H468" stroke="#a9adce" stroke-opacity=".26"/>
     <text class="mono" x="49" y="378" fill="#b9b0ce" font-size="16" letter-spacing=".7">@ZaneRamseyGP</text>
