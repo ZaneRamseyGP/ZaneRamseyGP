@@ -1,73 +1,144 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="410" viewBox="0 0 1120 410" role="img" aria-labelledby="title desc">
   <title id="title">Zane Ramsey — Make the machine feel like yours.</title>
-  <desc id="desc">A dark mint and lilac banner with a desktop settings panel connected to an Apple Silicon inference chip. A signal travels between the two.</desc>
+  <desc id="desc">An illuminated processor floats above a layered circuit board. Mint and violet pulses run along the traces. Linux desktop, local AI, and open source.</desc>
   <defs>
-    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#112021"/>
-      <stop offset="0.53" stop-color="#10181d"/>
-      <stop offset="1" stop-color="#1b1830"/>
+    <linearGradient id="night" x2="1" y2="1">
+      <stop stop-color="#141321"/>
+      <stop offset=".42" stop-color="#090e18"/>
+      <stop offset="1" stop-color="#201536"/>
     </linearGradient>
-    <linearGradient id="signal">
-      <stop stop-color="#a0f4d7"/>
-      <stop offset="1" stop-color="#c7b5ff"/>
+    <radialGradient id="aura" gradientUnits="userSpaceOnUse" cx="843" cy="197" r="310">
+      <stop stop-color="#8354c8" stop-opacity=".37"/>
+      <stop offset=".58" stop-color="#4e2c83" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#201536" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".75" y2="1">
+      <stop stop-color="#374152"/>
+      <stop offset=".53" stop-color="#252440"/>
+      <stop offset="1" stop-color="#422969"/>
     </linearGradient>
-    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <path d="M22 0H0V22" fill="none" stroke="#a0f4d7" stroke-opacity=".11"/>
+    <linearGradient id="board" x2="1" y2="1">
+      <stop stop-color="#183733"/>
+      <stop offset=".56" stop-color="#141829"/>
+      <stop offset="1" stop-color="#31294a"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="1" y2="1">
+      <stop stop-color="#a4fbe0"/>
+      <stop offset=".46" stop-color="#e9ffef"/>
+      <stop offset="1" stop-color="#b391fa"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#b79aff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#cbb7ff"/>
+      <stop offset="1" stop-color="#a5ffe3" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#bbc5ef" opacity=".21"/>
     </pattern>
-    <clipPath id="frame"><rect width="960" height="300" rx="18"/></clipPath>
+    <clipPath id="frame"><rect width="1120" height="410" rx="20"/></clipPath>
+    <g id="trace">
+      <path pathLength="350" d="M630 302H685L726 280H766L815 254H862L905 232H965L1008 208H1068"/>
+      <path pathLength="350" d="M632 255H674L710 236H751L792 215H833L874 193H929L978 168H1047"/>
+      <path pathLength="350" d="M688 347H745L782 326H820L856 307H911L949 287H1022"/>
+    </g>
+    <g id="board-grid" fill="none" stroke="#a5f7df" stroke-opacity=".19">
+      <path d="M723 241l144 76m-112-93 144 76m-112-93 144 76m-112-93 144 76m-112-93 144 76"/>
+      <path d="M725 286l144-77m-112 94 144-77m-112 94 144-77m-112 94 144-77"/>
+    </g>
   </defs>
   <style>
-    .signal { stroke-dasharray: 30 594; stroke-dashoffset: -40; }
-    .cursor { opacity: 1; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .headline { font: 730 66px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -3.8px; }
+    .routing { fill: none; stroke: #a991d4; stroke-width: 1.25; stroke-opacity: .48; }
+    .pulse { fill: none; stroke: url(#beam); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 34 316; stroke-dashoffset: -97; }
+    .pulse-back { stroke-dashoffset: -278; opacity: .58; }
+    .projection { opacity: .63; }
     @media (prefers-reduced-motion: no-preference) {
-      .signal { animation: travel 6s linear infinite; }
-      .cursor { animation: blink 2.4s ease-in-out infinite; }
-      .slider { animation: adjust 6s ease-in-out infinite; }
+      .pulse { animation: route 7.5s linear infinite; }
+      .pulse-back { animation: return-route 9s linear infinite; }
+      .processor { animation: float 6s ease-in-out infinite; }
+      .projection { animation: shimmer 6s ease-in-out infinite; }
+      .beacon { animation: breathe 3s ease-in-out infinite; }
+      .orbit { transform-origin: 848px 246px; animation: orbit 22s linear infinite; }
     }
-    @keyframes travel { to { stroke-dashoffset: -664; } }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
-    @keyframes adjust { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+    @keyframes route { to { stroke-dashoffset: 253; } }
+    @keyframes return-route { to { stroke-dashoffset: -628; } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes shimmer { 0%, 100% { opacity: .48; } 50% { opacity: .83; } }
+    @keyframes breathe { 0%, 100% { opacity: .9; } 50% { opacity: .34; } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
   </style>
+
   <g clip-path="url(#frame)">
-    <rect width="960" height="300" fill="url(#panel)"/>
-    <rect x="548" width="412" height="300" fill="url(#grid)"/>
-    <path d="M548 0v300M0 238h960" stroke="#839ca2" stroke-opacity=".23"/>
-    <rect x=".75" y=".75" width="958.5" height="298.5" rx="17.25" fill="none" stroke="#91abae" stroke-opacity=".42" stroke-width="1.5"/>
-  </g>
+    <rect width="1120" height="410" fill="url(#night)"/>
+    <rect width="1120" height="410" fill="url(#aura)"/>
+    <path d="M595 0h525v354H517V175z" fill="url(#dots)" opacity=".76"/>
+    <path d="M588 0h532M1100 38v289M0 353h1120M40 32h492" fill="none" stroke="#9989bd" stroke-opacity=".28"/>
+    <path d="M533 32h41l26-13h43m386 20h49l22 22M40 320h432l26-13h50" fill="none" stroke="#b698e3" stroke-opacity=".30"/>
+    <rect x=".75" y=".75" width="1118.5" height="408.5" rx="19.25" fill="none" stroke="#9286af" stroke-opacity=".65" stroke-width="1.5"/>
 
-  <g font-family="ui-monospace, Menlo, Consolas, monospace">
-    <circle cx="52" cy="49" r="4" fill="#a0f4d7"/>
-    <text x="67" y="54" fill="#b4d2ce" font-size="16" letter-spacing="3">ZANE RAMSEY</text>
-  </g>
-  <g fill="#f4faf8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="54" letter-spacing="-2.5">
-    <text x="44" y="125">Make the machine</text>
-    <text x="44" y="184" fill="#a0f4d7">feel like yours.</text>
-  </g>
+    <g class="mono">
+      <rect x="48" y="55" width="164" height="30" rx="5" fill="#192a36" stroke="#6b9a9d" stroke-opacity=".72"/>
+      <circle class="beacon" cx="64" cy="70" r="3.8" fill="#a3fbd9"/>
+      <text x="76" y="75" fill="#d6f6ea" font-size="14" letter-spacing="2.5">ZANE RAMSEY</text>
+    </g>
+    <g class="headline">
+      <text x="44" y="164" fill="#fbf8ee">Make the machine</text>
+      <text x="44" y="236" fill="url(#metal)">feel like yours.</text>
+    </g>
+    <text x="49" y="285" fill="#bdc4d8" font-family="system-ui, sans-serif" font-size="20">Desktop tools. On-device AI. Open-source fixes.</text>
 
-  <g fill="none" stroke-linejoin="round">
-    <path d="M693 103H752V129H804M859 181V216H653V181" stroke="#769891" stroke-width="1.6" stroke-opacity=".58"/>
-    <path d="M693 103H752V129H804" stroke="url(#signal)" stroke-width="3" stroke-linecap="round" pathLength="624" class="signal"/>
-    <path d="M859 181V216H653V181" stroke="url(#signal)" stroke-width="3" stroke-linecap="round" pathLength="624" class="signal"/>
-    <rect x="583" y="56" width="144" height="126" rx="12" fill="#122324" stroke="#8ed4bf" stroke-width="1.5"/>
-    <path d="M583 83H727" stroke="#416761"/>
-    <rect x="803" y="96" width="111" height="87" rx="11" fill="#201d34" stroke="#b8a7ef" stroke-width="1.5"/>
-    <rect x="824" y="114" width="69" height="51" rx="5" fill="#312748" stroke="#7766a3"/>
-    <path d="M817 96v-9m17 9v-9m17 9v-9m17 9v-9m17 9v-9m15 9v-9M817 183v9m17-9v9m17-9v9m17-9v9m17-9v9m15-9v9" stroke="#9e89d2"/>
-    <path d="M602 108h104m-104 24h104m-104 24h104" stroke="#426962" stroke-width="3" stroke-linecap="round"/>
-  </g>
-  <g fill="#a0f4d7">
-    <circle cx="599" cy="70" r="2.8"/>
-    <circle cx="610" cy="70" r="2.8" opacity=".6"/>
-    <circle cx="621" cy="70" r="2.8" opacity=".35"/>
-    <circle class="slider" cx="645" cy="108" r="5"/>
-    <circle cx="681" cy="132" r="5"/>
-    <circle cx="624" cy="156" r="5"/>
-  </g>
-  <text x="858.5" y="145" text-anchor="middle" fill="#e9e0ff" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">MLX</text>
-  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" letter-spacing="1.6">
-    <text x="46" y="274" fill="#b6d1cc">LINUX DESKTOP</text>
-    <text x="237" y="274" fill="#b6d1cc">LOCAL AI</text>
-    <text x="374" y="274" fill="#b6d1cc">OPEN SOURCE</text>
-    <rect class="cursor" x="880" y="261" width="13" height="15" rx="2" fill="#c7b5ff"/>
+    <g transform="translate(848 246) scale(1 .49) translate(-848 -246)" fill="none">
+      <circle cx="848" cy="246" r="210" stroke="#bfa1ff" stroke-opacity=".21" stroke-dasharray="3 8"/>
+      <circle cx="848" cy="246" r="186" stroke="#a1f5de" stroke-opacity=".18"/>
+      <circle class="orbit" cx="848" cy="246" r="202" stroke="#bbf7e9" stroke-width="3" stroke-linecap="round" stroke-dasharray="25 1244"/>
+    </g>
+
+    <use href="#trace" class="routing"/>
+    <use href="#trace" class="pulse"/>
+    <use href="#trace" class="pulse pulse-back"/>
+    <g fill="#b9a3e4">
+      <circle cx="630" cy="302" r="3"/><circle cx="632" cy="255" r="3"/><circle cx="688" cy="347" r="3"/>
+      <circle cx="1068" cy="208" r="3"/><circle cx="1047" cy="168" r="3"/><circle cx="1022" cy="287" r="3"/>
+    </g>
+
+    <g stroke-linejoin="round">
+      <path d="M691 240L846 158L1001 240V265L846 347L691 265Z" fill="#100f21" stroke="#7863ac"/>
+      <path d="M691 240L846 322L1001 240V254L846 336L691 254Z" fill="url(#glass)" stroke="#8d73c3" stroke-opacity=".85"/>
+      <path d="M691 240L846 158L1001 240L846 322Z" fill="url(#board)" stroke="#b49cdd" stroke-width="1.5"/>
+      <use href="#board-grid"/>
+      <path d="M704 240L846 165L988 240L846 315Z" fill="none" stroke="#b7fbdc" stroke-opacity=".29"/>
+      <path d="M710 243L846 315L981 243" fill="none" stroke="url(#beam)" stroke-width="2.6"/>
+    </g>
+
+    <g class="projection" fill="none" stroke="#c4a2ff" stroke-linejoin="round">
+      <path d="M742 164V227L846 283L950 227V164" stroke-dasharray="4 6"/>
+      <path d="M846 219V283M742 227L846 171L950 227" stroke-opacity=".68" stroke-dasharray="4 6"/>
+      <path d="M759 227L846 181L933 227L846 273Z" fill="#b387ff" fill-opacity=".10" stroke-opacity=".54"/>
+    </g>
+
+    <g class="processor" stroke-linejoin="round">
+      <path d="M742 142L846 86L950 142V163L846 219L742 163Z" fill="#17142a" stroke="#9685d6" stroke-width="1.4"/>
+      <path d="M742 142L846 198L950 142V157L846 213L742 157Z" fill="url(#glass)" stroke="#9986d8"/>
+      <path d="M742 142L846 86L950 142L846 198Z" fill="url(#glass)" stroke="#e2cafb" stroke-width="1.6"/>
+      <path d="M756 142L846 94L936 142L846 190Z" fill="none" stroke="#cab7ed" stroke-opacity=".56"/>
+      <path d="M773 142L846 103L919 142L846 181Z" fill="#1a2636" stroke="#acf3da" stroke-opacity=".67"/>
+      <path d="M787 142L846 110L905 142L846 174Z" fill="url(#metal)" stroke="#e7fff1" stroke-width="1.2"/>
+      <path d="M798 142L846 116L894 142L846 168Z" fill="#101723" fill-opacity=".88" stroke="#d8fee9" stroke-opacity=".84"/>
+      <path d="M752 147L846 198L941 147" fill="none" stroke="url(#beam)" stroke-width="3"/>
+      <path d="M747 159l13 7m8 4 13 7m8 4 13 7m8 4 13 7m8 4 10 5m15-3 13-7m8-4 13-7m8-4 13-7m8-4 13-7m8-4 10-5" fill="none" stroke="#c5b0eb" stroke-opacity=".76"/>
+      <g transform="translate(846 142) scale(1 .57)">
+        <path d="M-31-16H0L-19 10H-2l-5 8h-28l20-26h-20z" fill="#a6fcdb"/>
+        <path d="M6-16h17c12 0 17 6 17 15 0 7-4 12-11 14l13 13H27L11 9H1l5-8h16c4 0 6-2 6-5s-2-4-6-4H1z" fill="#fcf3dc"/>
+      </g>
+    </g>
+
+    <g class="mono" font-size="14" letter-spacing="1.9">
+      <text x="49" y="388" fill="#d5f4e9">LINUX DESKTOP</text>
+      <text x="252" y="388" fill="#d1c8ec">APPLE SILICON</text>
+      <text x="455" y="388" fill="#d1c8ec">OPEN SOURCE</text>
+      <text x="1067" y="388" fill="#c8b1f9" text-anchor="end">@ZaneRamseyGP</text>
+    </g>
+    <path d="M225 374v17m203-17v17" stroke="#a08abf" stroke-opacity=".45"/>
   </g>
 </svg>
