@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="202" viewBox="0 0 840 202" role="img" aria-label="Omarchy MLX matched all 128 reloads. Median peak memory fell from 722 to 350 MiB for go-yaml. Waybar background updates dropped from 180 to zero.">
+<style>
+text{fill:#fff1d1;font:600 23px Arial,sans-serif}
+.metric{font:bold 29px Arial,sans-serif}
+.small{fill:#b9cedb;font:18px Arial,sans-serif}
+@media(prefers-reduced-motion:no-preference){.bars{animation:draw 1.7s ease-out both}.mark{animation:move 7s linear infinite}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes move{to{stroke-dashoffset:-240}}
+</style>
+<rect width="840" height="202" rx="12" fill="#102137"/>
+<path stroke="#354f67" d="M280 22v158M560 22v158"/>
+<g transform="translate(24 0)">
+<text y="42">Omarchy MLX</text>
+<text y="89" class="metric" style="fill:#85d8d5">128 / 128</text>
+<text y="118" class="small">Matching reloads</text>
+<path stroke="#85d8d5" class="bars" stroke-width="19" stroke-dasharray="11 4" d="M0 158h236"/>
+<path stroke="#ecfffa" class="mark" stroke-width="19" stroke-dasharray="10 230" d="M0 158h236"/>
+</g>
+<g transform="translate(304 0)">
+<text y="42">go-yaml</text>
+<text y="89" class="metric" style="fill:#ffc168">722 → 350 MiB</text>
+<text y="118" class="small">Median peak memory</text>
+<path stroke="#637d96" stroke-width="8" d="M0 149h232"/>
+<path stroke="#ffc168" class="bars" stroke-width="8" d="M0 165h112.5"/>
+</g>
+<g transform="translate(584 0)">
+<text y="42">Waybar</text>
+<text y="89" class="metric" style="fill:#ff9e82">180 → 0</text>
+<text y="118" class="small">Background updates</text>
+<path stroke="#637d96" stroke-width="8" d="M0 149h232"/>
+<path stroke="#ff9e82" stroke-width="9" d="M0 165v0" stroke-linecap="round"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" shape-rendering="crispEdges">
+<style>@media(prefers-reduced-motion:no-preference){.dot{animation:flow 6s steps(6) infinite}}@keyframes flow{0%,15%{transform:translate(0,0)}40%{transform:translate(0,6px)}65%,100%{transform:translate(-11px,6px)}}</style>
+<path fill="none" stroke="#7a99b9" stroke-width="3" d="M6 5v14M17 5v6H6"/>
+<path fill="#4477a0" d="M3 2h6v6H3zM3 16h6v6H3zM14 2h6v6h-6z"/>
+<path class="dot" fill="#ffac58" d="M15 3h4v4h-4z"/></svg>

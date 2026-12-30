@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="160" viewBox="0 0 840 160" role="img" aria-label="Grove and Canopy research question. What does it cost to take one change through testing and review, including retries?">
+<style>
+text{font:600 22px Arial,sans-serif;fill:#fff1d1;text-anchor:middle}
+@media(prefers-reduced-motion:no-preference){.flow{animation:run 8s linear infinite}.back{animation:retry 8s linear infinite}}
+@keyframes run{from{stroke-dashoffset:14}to{stroke-dashoffset:-586}}
+@keyframes retry{from{stroke-dashoffset:14}to{stroke-dashoffset:-286}}
+</style>
+<rect width="840" height="160" rx="12" fill="#102137"/>
+<g fill="none" stroke="#486984" stroke-width="3">
+<path d="M164 59H675"/>
+<path d="M481 83v32H322V83"/>
+</g>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path class="flow" stroke="#85d8d5" pathLength="600" stroke-dasharray="14 136" d="M164 59H675"/>
+<path class="back" stroke="#ffbd72" pathLength="300" stroke-dasharray="14 286" d="M481 83v32H322V83"/>
+</g>
+<g stroke-width="2" stroke="#547590" fill="#1c3850">
+<rect x="24" y="31" width="150" height="56" rx="7"/>
+<rect x="252" y="31" width="140" height="56" rx="7"/>
+<rect x="441" y="31" width="144" height="56" rx="7"/>
+<rect x="654" y="31" width="162" height="56" rx="7" stroke="#85d8d5"/>
+</g>
+<text x="99" y="67">Change</text><text x="322" y="67">Build</text><text x="513" y="67">Test</text><text x="735" y="67">Review</text>
+<path fill="#ffbd72" d="M314 100l8-11 8 11z"/>
+<text x="402" y="143" style="fill:#ffbd72;font:18px monospace">RETRY</text>
+</svg>

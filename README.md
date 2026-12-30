@@ -1,29 +1,44 @@
-![Zane Ramsey, open-source developer. A riverboat passes the Cincinnati skyline at dusk.](assets/cincinnati.svg)
+![Zane Ramsey, open-source developer. Day turns to night over the Cincinnati riverfront.](assets/riverfront.svg)
 
-I build open-source software for Linux and local AI. I want people to have more control over the tools they depend on, from how their desktop works to where their data gets processed.
+I build open-source software for Linux and local AI. I want people to have more control over how their computers work and where their data gets processed.
 
-## Research direction
+## <img src="assets/grove.svg" width="24" alt=""> Grove &amp; Canopy
 
 **How would we design developer tools if we built them for AI agents from day one?**
 
-That question drives my research on **Grove** and **Canopy**. When I evaluate a coding agent, I look at the cost of getting a change through testing and review. A cheap model can get expensive when the same patch takes five attempts.
+That question drives my research on Grove and Canopy. I look at the cost of getting a change through testing and review. A cheap model gets expensive when the same patch takes five attempts.
 
-[My thinking on AI coding tools](https://x.com/ZaneRamseyGP/status/2137884188728525225)
+![A change moves through build, test, and review. Failed tests send it back for another attempt.](assets/experiment.svg)
 
-## Open-source contributions
+[How I evaluate coding agents ↗](https://x.com/ZaneRamseyGP/status/2137884188728525225)
 
-- **Omarchy MLX** · I fixed a bug that caused generation to fail after reloading a quantized prompt cache. In a CPU test, all 128 reloads produced the same results as the live cache. [Merged fix](https://github.com/joshuaswarren/omarchy-mlx/pull/3116)
-- **go-yaml** · My proposed change to the scanner cut median peak memory from **722 to 350 MiB** on 40,000 JSON records in a single line. The output was identical. [Patch and benchmarks](https://github.com/yaml/go-yaml/pull/551)
-- **Waybar** · I traced unnecessary work on the Linux desktop to title changes in background windows. In local tests, my patch eliminated all 180 redundant updates while preserving all 180 foreground updates. [Proposal and test results](https://github.com/Alexays/Waybar/pull/5568)
+## <img src="assets/merge.svg" width="24" alt=""> Upstream contributions
 
-[Browse my upstream pull requests](https://github.com/search?q=is%3Apr+author%3AZaneRamseyGP+-user%3AZaneRamseyGP&type=pullrequests)
+![MLX matched 128 of 128 reloads. In benchmarks, go-yaml peak memory fell from 722 to 350 MiB and Waybar background updates fell from 180 to zero.](assets/results.svg)
 
-## Desktop projects
+- **Omarchy MLX** · Fixed a bug that stopped generation after reloading a quantized prompt cache. [Merged patch](https://github.com/joshuaswarren/omarchy-mlx/pull/3116)
+- **go-yaml** · Changed how the scanner queues tokens for large collections. [Proposed patch](https://github.com/yaml/go-yaml/pull/551)
+- **Waybar** · Skipped unnecessary Sway queries when background windows changed titles. [Proposed patch](https://github.com/Alexays/Waybar/pull/5568)
 
-**Omarchy Settings** lets people preview a new theme or window layout before changing their desktop. I built the native app in C++ and Qt Quick and published six captioned walkthroughs. [Source](https://github.com/ZaneRamseyGP/omarchy-settings) · [Tutorials](https://zaneramseygp.github.io/omarchy-settings/)
+<details>
+<summary>How I tested these changes</summary>
 
-**Omarchy Control Center** puts everyday controls in one panel. Click halfway through the opening animation and the panel folds back from that exact point. [Watch the demo](https://github.com/ZaneRamseyGP/omarchy-control-center#readme)
+In a CPU fixture, all 128 MLX reloads produced the same continuation as the live cache. For go-yaml, I compared median peak memory over five alternating runs on a single line of JSON containing 40,000 records. The output hashes matched. For Waybar, I ran five paired tests and verified that all 180 foreground changes still appeared.
 
-**Opensky for Omarchy** explores how a voice-driven assistant fits into a Linux desktop. My fork processes speech on-device and shows the agent’s activity in a Wayland panel. [Explore the fork](https://github.com/ZaneRamseyGP/opensky/tree/opensky-local)
+</details>
 
-I’m always glad to hear from maintainers working on local AI, developer tools, or Linux performance. [Connect with me on X](https://x.com/ZaneRamseyGP)
+[All upstream pull requests ↗](https://github.com/search?q=is%3Apr+author%3AZaneRamseyGP+-user%3AZaneRamseyGP&type=pullrequests)
+
+## <img src="assets/desktop.svg" width="24" alt=""> Desktop projects
+
+![Animated illustrations of a tiling layout, the unfolding control panel, and a voice waveform.](assets/workbench.svg)
+
+**[Omarchy Settings](https://github.com/ZaneRamseyGP/omarchy-settings)** · Preview themes and window layouts in a native Qt Quick app. [Tutorials](https://zaneramseygp.github.io/omarchy-settings/)
+
+**[Control Center](https://github.com/ZaneRamseyGP/omarchy-control-center)** · A panel for Wi-Fi, audio, and brightness that reverses mid-animation. [Watch the demo](https://github.com/user-attachments/assets/c8aa8817-2920-4459-9a6b-e4dd9fd15eab)
+
+**[Opensky for Omarchy](https://github.com/ZaneRamseyGP/opensky/tree/opensky-local)** · My fork brings on-device speech and a Wayland companion panel to the Linux desktop.
+
+---
+
+I’m always glad to hear from maintainers working on Linux, local AI, or developer tools. [Connect on X ↗](https://x.com/ZaneRamseyGP)
