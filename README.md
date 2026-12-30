@@ -1,44 +1,64 @@
-![Zane Ramsey, open-source developer. Day turns to night over the Cincinnati riverfront.](assets/riverfront.svg)
+![Zane Ramsey, open-source developer. Evening falls over the Cincinnati riverfront.](assets/riverfront.svg)
 
-I build open-source software for Linux and local AI. I want people to have more control over how their computers work and where their data gets processed.
+I’m Zane, a developer in Cincinnati. I build tools for the Linux desktop, contribute fixes upstream and study how coding agents use developer tools.
 
-## <img src="assets/grove.svg" width="24" alt=""> Grove &amp; Canopy
+## Who is the test runner for?
 
-**How would we design developer tools if we built them for AI agents from day one?**
+When a test fails, I skim the logs for the line that explains why. We’ve given coding agents much the same job. What if we designed the test runner for them from the start? Could it return just enough context to get the next edit right?
 
-That question drives my research on Grove and Canopy. I look at the cost of getting a change through testing and review. A cheap model gets expensive when the same patch takes five attempts.
+I’d judge that idea by **what it costs to get one change through tests and review**. A model that looks cheap on the first try can get expensive by the fifth.
 
-![A change moves through build, test, and review. Failed tests send it back for another attempt.](assets/experiment.svg)
+[More on how I evaluate coding agents](https://x.com/ZaneRamseyGP/status/2137884188728525225)
 
-[How I evaluate coding agents ↗](https://x.com/ZaneRamseyGP/status/2137884188728525225)
+## When should Waybar do nothing?
 
-## <img src="assets/merge.svg" width="24" alt=""> Upstream contributions
+A window on another workspace changes its title. Should the bar on my screen ask Sway for the entire window tree?
 
-![MLX matched 128 of 128 reloads. In benchmarks, go-yaml peak memory fell from 722 to 350 MiB and Waybar background updates fell from 180 to zero.](assets/results.svg)
+I tried it 180 times, switched to that workspace and ran the same test again. My patch took background updates from **180 to zero**. With the window in focus, all 180 updates still came through.
 
-- **Omarchy MLX** · Fixed a bug that stopped generation after reloading a quantized prompt cache. [Merged patch](https://github.com/joshuaswarren/omarchy-mlx/pull/3116)
-- **go-yaml** · Changed how the scanner queues tokens for large collections. [Proposed patch](https://github.com/yaml/go-yaml/pull/551)
-- **Waybar** · Skipped unnecessary Sway queries when background windows changed titles. [Proposed patch](https://github.com/Alexays/Waybar/pull/5568)
+![Waybar window updates before and after the patch. Background updates fell from 180 to zero. All 180 foreground updates remained.](assets/window-trace.svg)
 
 <details>
-<summary>How I tested these changes</summary>
+<summary><b>See what changed in Waybar</b></summary>
 
-In a CPU fixture, all 128 MLX reloads produced the same continuation as the live cache. For go-yaml, I compared median peak memory over five alternating runs on a single line of JSON containing 40,000 records. The output hashes matched. For Waybar, I ran five paired tests and verified that all 180 foreground changes still appeared.
+I proposed skipping the Sway tree query when a title change can’t affect the active window label. In five paired runs under headless Sway, the median background update count fell from 180 to zero. I also checked that a workspace label configured to show background titles still followed them.
+
+[Read the patch and test setup](https://github.com/Alexays/Waybar/pull/5568)
 
 </details>
 
-[All upstream pull requests ↗](https://github.com/search?q=is%3Apr+author%3AZaneRamseyGP+-user%3AZaneRamseyGP&type=pullrequests)
+<details>
+<summary><b>go-yaml</b> · Why did one line of JSON take 722 MiB to scan?</summary>
 
-## <img src="assets/desktop.svg" width="24" alt=""> Desktop projects
+A colon at the end can turn a whole collection into a key. While the scanner waited to find out, it kept copying pending tokens into larger arrays.
 
-![Animated illustrations of a tiling layout, the unfolding control panel, and a voice waveform.](assets/workbench.svg)
+I proposed setting aside full blocks of 256 tokens. The scanner can still hold the entire collection, but it avoids repeatedly copying it. On 40,000 records, median peak memory fell from **722 to 350 MiB** across five alternating runs. Every output hash matched.
 
-**[Omarchy Settings](https://github.com/ZaneRamseyGP/omarchy-settings)** · Preview themes and window layouts in a native Qt Quick app. [Tutorials](https://zaneramseygp.github.io/omarchy-settings/)
+[Read the scanner proposal](https://github.com/yaml/go-yaml/pull/551)
 
-**[Control Center](https://github.com/ZaneRamseyGP/omarchy-control-center)** · A panel for Wi-Fi, audio, and brightness that reverses mid-animation. [Watch the demo](https://github.com/user-attachments/assets/c8aa8817-2920-4459-9a6b-e4dd9fd15eab)
+</details>
 
-**[Opensky for Omarchy](https://github.com/ZaneRamseyGP/opensky/tree/opensky-local)** · My fork brings on-device speech and a Wayland companion panel to the Linux desktop.
+<details>
+<summary><b>Omarchy MLX</b> · Can a model pick up exactly where it left off?</summary>
+
+Generation could stop after a quantized sliding-window prompt cache was reloaded. To check my fix, I compared what the model generated next against the continuation from a live cache. **All 128 reloads matched** in the CPU test.
+
+[Read the merged fix](https://github.com/joshuaswarren/omarchy-mlx/pull/3116)
+
+</details>
+
+[All upstream contributions](https://github.com/search?q=is%3Apr+author%3AZaneRamseyGP+-user%3AZaneRamseyGP&type=pullrequests)
+
+## On my desktop
+
+I want to see how my windows will tile before I commit to a layout. That’s why [Omarchy Settings](https://github.com/ZaneRamseyGP/omarchy-settings) lets you preview layouts and themes right where you choose them.
+
+[![Omarchy Settings showing the Tokyo Night theme and window layout previews. Open the tutorials.](assets/after-hours.svg)](https://zaneramseygp.github.io/omarchy-settings/)
+
+Try closing [Control Center](https://github.com/ZaneRamseyGP/omarchy-control-center) halfway through opening it. [Watch the panel reverse direction](https://github.com/user-attachments/assets/c8aa8817-2920-4459-9a6b-e4dd9fd15eab) from the exact point you interrupted it.
+
+I’m also working on [Opensky for Omarchy](https://github.com/ZaneRamseyGP/opensky/tree/opensky-local), a fork that brings on-device speech to a Wayland panel.
 
 ---
 
-I’m always glad to hear from maintainers working on Linux, local AI, or developer tools. [Connect on X ↗](https://x.com/ZaneRamseyGP)
+Know a project with a performance problem you can feel but haven’t pinned down yet? [Send me the issue on X.](https://x.com/ZaneRamseyGP)

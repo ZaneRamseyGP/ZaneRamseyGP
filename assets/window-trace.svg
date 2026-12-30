@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 212" width="840" height="212">
+<title>Waybar · median window updates across five paired runs</title>
+<style>
+text{font:26px sans-serif;fill:#fff3dc}.note{font:19px monospace;letter-spacing:1px;fill:#ffc48a}
+@media(prefers-reduced-motion:no-preference){.play{animation:scan 9s linear infinite}}
+@keyframes scan{from{transform:translateX(-12px)}to{transform:translateX(480px)}}
+</style>
+<defs><path id="ticks" d="M210.0 0v24M212.6 0v17M215.2 0v17M217.8 0v17M220.4 0v17M223.0 0v17M225.6 0v17M228.2 0v17M230.8 0v17M233.4 0v17M236.0 0v24M238.6 0v17M241.2 0v17M243.8 0v17M246.4 0v17M249.0 0v17M251.6 0v17M254.2 0v17M256.8 0v17M259.4 0v17M262.0 0v24M264.6 0v17M267.2 0v17M269.8 0v17M272.4 0v17M275.0 0v17M277.6 0v17M280.2 0v17M282.8 0v17M285.4 0v17M288.0 0v24M290.6 0v17M293.2 0v17M295.8 0v17M298.4 0v17M301.0 0v17M303.6 0v17M306.2 0v17M308.8 0v17M311.4 0v17M314.0 0v24M316.6 0v17M319.2 0v17M321.8 0v17M324.4 0v17M327.0 0v17M329.6 0v17M332.2 0v17M334.8 0v17M337.4 0v17M340.0 0v24M342.6 0v17M345.2 0v17M347.8 0v17M350.4 0v17M353.0 0v17M355.6 0v17M358.2 0v17M360.8 0v17M363.4 0v17M366.0 0v24M368.6 0v17M371.2 0v17M373.8 0v17M376.4 0v17M379.0 0v17M381.6 0v17M384.2 0v17M386.8 0v17M389.4 0v17M392.0 0v24M394.6 0v17M397.2 0v17M399.8 0v17M402.4 0v17M405.0 0v17M407.6 0v17M410.2 0v17M412.8 0v17M415.4 0v17M418.0 0v24M420.6 0v17M423.2 0v17M425.8 0v17M428.4 0v17M431.0 0v17M433.6 0v17M436.2 0v17M438.8 0v17M441.4 0v17M444.0 0v24M446.6 0v17M449.2 0v17M451.8 0v17M454.4 0v17M457.0 0v17M459.6 0v17M462.2 0v17M464.8 0v17M467.4 0v17M470.0 0v24M472.6 0v17M475.2 0v17M477.8 0v17M480.4 0v17M483.0 0v17M485.6 0v17M488.2 0v17M490.8 0v17M493.4 0v17M496.0 0v24M498.6 0v17M501.2 0v17M503.8 0v17M506.4 0v17M509.0 0v17M511.6 0v17M514.2 0v17M516.8 0v17M519.4 0v17M522.0 0v24M524.6 0v17M527.2 0v17M529.8 0v17M532.4 0v17M535.0 0v17M537.6 0v17M540.2 0v17M542.8 0v17M545.4 0v17M548.0 0v24M550.6 0v17M553.2 0v17M555.8 0v17M558.4 0v17M561.0 0v17M563.6 0v17M566.2 0v17M568.8 0v17M571.4 0v17M574.0 0v24M576.6 0v17M579.2 0v17M581.8 0v17M584.4 0v17M587.0 0v17M589.6 0v17M592.2 0v17M594.8 0v17M597.4 0v17M600.0 0v24M602.6 0v17M605.2 0v17M607.8 0v17M610.4 0v17M613.0 0v17M615.6 0v17M618.2 0v17M620.8 0v17M623.4 0v17M626.0 0v24M628.6 0v17M631.2 0v17M633.8 0v17M636.4 0v17M639.0 0v17M641.6 0v17M644.2 0v17M646.8 0v17M649.4 0v17M652.0 0v24M654.6 0v17M657.2 0v17M659.8 0v17M662.4 0v17M665.0 0v17M667.6 0v17M670.2 0v17M672.8 0v17M675.4 0v17" stroke-width="1.45"/><clipPath id="lane"><rect x="209" y="60" width="470" height="137"/></clipPath></defs>
+<rect width="840" height="212" fill="#0c1c31"/>
+<text x="25" y="36" class="note">WAYBAR</text><text x="210" y="36" class="note">180 TITLE CHANGES</text><text x="700" y="36" class="note">UPDATES</text>
+<path d="M25 50H815M25 144H815" stroke="#344861"/>
+<text x="25" y="87">Background</text><text x="25" y="126" style="fill:#83dace">Patched</text><text x="25" y="184">Foreground</text>
+<use href="#ticks" y="69" stroke="#ffac79"/><path d="M210 117h468" stroke="#85d8d5" stroke-dasharray="2 5" stroke-width="2"/>
+<use href="#ticks" y="166" stroke="#85d8d5"/>
+<g clip-path="url(#lane)"><path class="play" d="M210 63V194" stroke="#fff5d8" stroke-width="3"/></g>
+<g text-anchor="end"><text x="813" y="87">180</text><text x="813" y="126" style="fill:#85d8d5">0</text><text x="813" y="184">180 / 180</text></g></svg>
