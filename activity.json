@@ -1,0 +1,37 @@
+[
+  {
+    "date": "2026-12-29",
+    "kind": "Merged",
+    "name": "omarchy-mlx #3100",
+    "path": "joshuaswarren/omarchy-mlx/pull/3100",
+    "title": "Keep the restored prefix during Qwen4 loop replay"
+  },
+  {
+    "date": "2026-12-29",
+    "kind": "Merged",
+    "name": "omarchy-mlx #3098",
+    "path": "joshuaswarren/omarchy-mlx/pull/3098",
+    "title": "serve: include prompt prefill memory in the Apple Silicon fit table"
+  },
+  {
+    "date": "2026-12-29",
+    "kind": "Opened",
+    "name": "omarchy #25676",
+    "path": "omacom/omarchy/pull/25676",
+    "title": "Report Wi-Fi timeouts without blaming the password"
+  },
+  {
+    "date": "2026-12-15",
+    "kind": "Project",
+    "name": "omarchy-control-center",
+    "path": "ZaneRamseyGP/omarchy-control-center/commit/06de61c7d0567f6795579533c121b4508e47be07",
+    "title": "Track live mic mute and input gain in Control Center"
+  },
+  {
+    "date": "2026-12-14",
+    "kind": "Project",
+    "name": "omarchy-settings",
+    "path": "ZaneRamseyGP/omarchy-settings/commit/1a7af72b7fb58e49b412bcdaff29d650e469ce11",
+    "title": "Update the 83-step guide for the new narration and timed English captions"
+  }
+]

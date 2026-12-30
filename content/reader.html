@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore Zane Ramsey’s open-source desktop tools, local AI work and engineering experiments.">
+<title>Zane Ramsey · Software and web developer</title>
+<style>
+*{box-sizing:border-box}
+html{background:#fff4df;color:#191821;font:18px/1.5 Arial,Helvetica,sans-serif}
+body{margin:0}main{margin:auto;max-width:1280px}
+svg{display:block;width:100%;height:auto}
+a{color:inherit}
+[data-tap]{cursor:pointer;touch-action:manipulation}
+[data-orbit]{transition:transform .4s ease-out}
+[data-stop]{transition:r .25s ease}
+[data-bar]{transition:fill .24s ease,opacity .24s ease}
+svg .hit{cursor:pointer;touch-action:manipulation;outline-offset:5px}
+.hit:focus-visible{outline:4px solid #ff602b}
+.hit:not(a):hover rect:first-child,.hit:hover text{filter:brightness(1.2)}
+.hit:active{opacity:.67}
+.meter{opacity:0}
+[data-wall],[data-hill],.meter{transition:fill .6s,opacity .4s}
+.reveal{animation:none!important;transform-origin:top right;transform-box:fill-box;transition:transform 1.45s cubic-bezier(.3,.02,.2,1)}
+.folded{transform:scale(.15,.03)}
+.paused *{animation-play-state:paused!important;transition:none!important}
+.paused .folded{opacity:0}
+text{user-select:text}
+.hit text{user-select:none}
+.assist{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px;white-space:nowrap}
+.skip{position:absolute;left:8px;top:-200px;padding:12px;background:#fff;color:#141414}
+.skip:focus{top:10px;z-index:10}
+#reader{padding:32px 24px 84px;margin:auto;max-width:740px}
+#reader a{display:inline-block;margin:6px 0}
+#reader h1,#reader h2{line-height:1.15;margin:1.4em 0 .4em}
+#reader li{margin-bottom:18px}
+#reader button{border-radius:32px;padding:.7em 1.2em;background:inherit;color:inherit;border:1px solid;font:inherit;cursor:pointer}
+@media(prefers-color-scheme:dark){html{background:#151820;color:#fff8e8}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<body>
+<a class="skip" href="#reader">Skip to the text version and all links</a>
+<main id="story">
+<h1 class="assist">Zane Ramsey. Software and web developer in Cincinnati.</h1>
+<div id="canvas"></div>
+<div id="feedback" class="assist" role="status" aria-live="polite"></div>
+</main>
+<article id="reader">
+<!-- READER -->
+</article>
+<!-- ART -->
+<script>
+const $=s=>document.querySelector(s)
+const small=matchMedia('(max-width: 680px)')
+const dark=matchMedia('(prefers-color-scheme:dark)')
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const state={theme:0,open:true,reading:false,attempts:4,paused:reduced.matches,topic:0}
+const colors=[['#083ed1','#84d1b6','#ff874c','Cobalt'],['#832b32','#f3a68e','#ffd697','Clay'],['#252538','#89aaec','#a183c2','Dusk'],['#195745','#f0d376','#ed8c55','Orchard']]
+const topics=[
+ ['Language design','Could the language itself make a common mistake harder to write?'],
+ ['Compilers','A compiler sees where a program went wrong. What should it tell us first?'],
+ ['Developer tools','Can one clear suggestion save a trip through a long error log?'],
+ ['AI agents','Would that same suggestion help an AI tool make a better second attempt?'],
+ ['Local AI','How much of this work could run entirely on your computer?'],
+ ['Distributed systems','If two machines share the job, how much time do they spend waiting for each other?'],
+ ['Operating systems','When memory gets tight, which parts of the job can the computer safely set aside?']
+]
+function say(s){$('#feedback').textContent=s}
+function label(key,s){
+ const g=$('[data-label="'+key+'"]')
+ g.querySelector('text').textContent=s
+ g.parentNode.setAttribute('aria-label',s)
+}
+function render(){
+ const variant=(small.matches?'mobile':'desktop')+(dark.matches?'-dark':'-light')
+ $('#canvas').replaceChildren($('#'+variant).content.cloneNode(true))
+ update()
+}
+function update(){
+ $('#canvas').classList.toggle('paused',state.paused)
+ label('motion',state.paused?'Play motion':'Pause motion')
+ const [wall,hill,alt]=colors[state.theme]
+ const scene=$('[data-scene="0"]')
+ scene.querySelectorAll('[data-wall]').forEach(e=>e.setAttribute('fill',wall))
+ scene.querySelectorAll('[data-hill]').forEach((e,j)=>e.setAttribute('fill',j?alt:hill))
+ $('.reveal').classList.toggle('folded',!state.open)
+ label('panel',state.open?'Close panel':'Open panel')
+ $('.meter').style.opacity=state.reading?'1':'0'
+ label('sensor',state.reading?'Drop sample':'Restore sample')
+ const n=state.attempts
+ $('[data-output="tries"]').textContent=n===1?'1 attempt':n+' attempts'
+ $('[data-output="total"]').textContent='$'+(n*.25).toFixed(2)
+ const muted=dark.matches?'#c8c6c1':'#353642'
+ document.querySelectorAll('[data-bar]').forEach((e,j)=>{
+   e.setAttribute('opacity',j<n?'1':'.17')
+   e.setAttribute('fill',j===n-1?(dark.matches?'#9ecaff':'#0035ac'):j<n?(dark.matches?'#ffab81':'#9d2612'):muted)
+ })
+ for(const [key,disabled] of [['less',n===1],['more',n===12]]){
+   const button=$('[data-act="'+key+'"]')
+   button.setAttribute('aria-disabled',String(disabled))
+   button.style.opacity=disabled?'.55':'1'
+ }
+ const [title,question]=topics[state.topic]
+ $('[data-topic]').textContent=title
+ const lines=[''],max=small.matches?33:55
+ for(const word of question.split(' ')){
+    if(lines.at(-1).length+word.length>=max)lines.push('')
+    lines[lines.length-1]+=(lines.at(-1)?' ':'')+word
+ }
+ document.querySelectorAll('[data-note]').forEach((el,j)=>el.textContent=lines[j]||'')
+ document.querySelectorAll('[data-stop]').forEach((el,j)=>el.setAttribute('r',j===state.topic?16:7))
+}
+function trigger(key){
+ let status=''
+ switch(key){
+  case 'explore': $('[data-start]').scrollIntoView({behavior:state.paused?'instant':'smooth',block:'start'});$('[data-act="theme"]').focus({preventScroll:true});return
+  case 'top': window.scrollTo({top:0,behavior:state.paused?'instant':'smooth'});$('[data-act="explore"]').focus({preventScroll:true});return
+  case 'motion': state.paused=!state.paused;status=state.paused?'Motion paused':'Motion enabled';break
+  case 'theme':state.theme=(state.theme+1)%colors.length;status=colors[state.theme][3]+' theme in the desktop preview';break
+  case 'panel':state.open=!state.open;status=state.open?'Panel opening':'Panel closing';break
+  case 'sensor':state.reading=!state.reading;status=state.reading?'Reading restored. The line is continuous.':'Reading missing. The chart leaves a gap.';break
+  case 'less':case 'more':state.attempts=Math.min(12,Math.max(1,state.attempts+(key==='more'?1:-1)));status=state.attempts+' attempts. Total $'+(state.attempts*.25).toFixed(2);break
+  case 'next':case 'back':state.topic=(state.topic+(key==='next'?1:6))%7;status=topics[state.topic].join('. ');break
+  default:return
+ }
+ update();say(status)
+}
+$('#canvas').addEventListener('click',e=>{
+ const button=e.target.closest('[data-act],[data-tap]')
+ if(!button)return
+ const id=button.dataset.act||button.dataset.tap
+ if(id.startsWith('topic-')){
+   state.topic=Number(id.slice(6));update();say(topics[state.topic].join('. '));return
+ }
+ if(id.startsWith('try-')){
+   state.attempts=Number(id.slice(4));update();say('Total $'+(state.attempts*.25).toFixed(2));return
+ }
+ trigger(id)
+})
+$('#canvas').addEventListener('keydown',e=>{
+ const button=e.target.closest('[data-act]')
+ if(button&&['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)trigger(button.dataset.act)}
+})
+$('#canvas').addEventListener('pointermove',e=>{
+ if(state.paused||reduced.matches||e.pointerType!=='mouse'||scrollY>900)return
+ const emblem=$('[data-orbit]')
+ const dx=(e.clientX/innerWidth-.5)*21
+ const dy=(e.clientY/innerHeight-.5)*16
+ emblem.style.transform='translate('+dx+'px,'+dy+'px)'
+})
+function view(){
+ const showReader=location.hash==='#reader'
+ $('#story').hidden=showReader
+ $('#reader').hidden=!showReader
+ if(showReader)$('#reader').querySelector('h1').focus()
+ else if(location.hash==='#story')$('[data-act="explore"]').focus()
+ scrollTo(0,0)
+}
+addEventListener('hashchange',view)
+for(const mq of [small,dark])mq.addEventListener('change',render)
+reduced.addEventListener('change',()=>{state.paused=reduced.matches;update()})
+render()
+view()
+</script>
+</body></html>
