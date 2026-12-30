@@ -1,6 +1,6 @@
 ![Zane Ramsey, open-source developer. A riverboat passes the Cincinnati skyline at dusk.](assets/cincinnati.svg)
 
-I’m a software and web developer in Cincinnati. My open-source work includes building Linux desktop tools, improving performance, and debugging local inference.
+I build desktop tools for Omarchy and contribute to the open-source projects I use. I’m especially drawn to performance problems that hide in everyday interactions, like a background window changing its title and prompting Waybar to query the entire window tree.
 
 ## Selected contributions
 
