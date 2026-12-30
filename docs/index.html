@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zane Ramsey · Cincinnati</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><button onclick="go('home')" aria-label="Home">▰ &nbsp; ZR</button><span id="where">Desktop</span><time></time><a href="https://github.com/ZaneRamseyGP">GitHub ↗</a><button id="pause" aria-label="Pause animation">Ⅱ</button></header>
+<main>
+<section id="home">
+<small>CINCINNATI &nbsp; / &nbsp; OHIO</small>
+<h1>Zane <br>Ramsey<span>.</span></h1>
+<p>I build Linux desktop software and work on open source, from the way a window moves to the way a language model remembers.</p>
+<button class="primary" onclick="go('projects')">Explore my desktop &nbsp; ↗</button>
+</section>
+<article hidden>
+<div id="title"><strong></strong><button aria-label="Maximize" onclick="box.classList.toggle('max')">□</button><button aria-label="Close" onclick="go('home')">×</button></div>
+<div id="page"></div>
+</article>
+</main>
+<nav aria-label="Applications"></nav>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff1d5;--gold:#ffb87e;--sea:#86dfd4;--bg:#0a1625;--edge:#354458}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#061325ed,#061325b8 30%,transparent 60%),url(city.svg) 75% 50%/cover no-repeat;z-index:-1}
+body.still:before{background-image:linear-gradient(90deg,#061325ed,#061325b8 30%,transparent 60%),url(still.svg)}
+header,nav,#title,.row{display:flex;align-items:center}
+header,nav,#title,small,label,button,time,pre,input{font: bold 14px/1.5 ui-monospace,monospace}
+header{height:44px;background:#081321ed;padding:0 2vw;gap:2vw}
+time{margin:auto;color:#ffdbb3}
+button,a{color:var(--sea);cursor:pointer;text-underline-offset:4px}
+button{background:none;border:0;padding:8px;color:inherit}
+button:hover,a:hover,button[aria-pressed=true],h1 span,small{color:var(--gold)}
+main{height:calc(100dvh - 150px);display:grid;place-items:center;position:relative}
+#home{width:min(86vw,1400px);text-shadow:0 2px 14px #001225}
+small{letter-spacing:.14em}
+h1,h2{font-family:Georgia,serif;margin:.18em 0;line-height:.94;letter-spacing:-.055em}
+h1{font-size:clamp(72px,min(10vw,15vh),174px)}
+#home p{max-width:420px;font-size:clamp(17px,1.6vw,22px);text-wrap:pretty}
+.primary{background:var(--gold);color:#111c2a;padding:13px 19px;border-radius:6px;box-shadow:0 4px #86422e}
+.primary:hover{background:var(--ink);color:#091625}
+nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#091625f5;border:1px solid #526074;border-radius:18px;padding:4px 8px;box-shadow:0 12px 30px #00112688}
+nav button{width:min(18.7vw,102px);font-size:13px;padding:7px 0}
+nav img{display:block;width:43px;margin:auto auto 4px;transition:transform .22s}
+nav button:hover img,nav button[aria-pressed=true] img{transform:translateY(-7px) scale(1.14)}
+article{position:absolute;width:min(880px,94vw);max-height:95%;overflow:auto;background:#0b1829fa;border:1px solid #637287;border-radius:13px;box-shadow:0 28px 80px #02091699;animation:open .28s ease-out;scrollbar-width:thin}
+@keyframes open{from{opacity:0;translate:0 22px}}
+article.max{width:98vw;height:98%;transform:none!important}
+#title{position:sticky;top:0;background:#1d3046;padding:0 14px;z-index:1;cursor:move;touch-action:none}
+#title strong{margin-right:auto}
+#title button{font-size:20px;width:42px;padding:4px}
+#page{padding:clamp(18px,4vw,44px);max-width:1080px;margin:auto}
+h2{font-size:clamp(34px,5vw,60px);margin-bottom:22px}
+p{color:#dde6ee}
+.row{gap:12px;flex-wrap:wrap;margin:15px 0}
+.row button{border:1px solid var(--edge);border-radius:6px;padding:7px 12px}
+.split{display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:center}
+.shot{width:100%;max-height:44vh;object-fit:contain}
+label{display:block;margin:22px 0}
+input{accent-color:var(--gold);width:100%;margin:10px 0}
+output{float:right;color:var(--gold)}
+#total{color:var(--sea);font: bold clamp(36px,6vw,74px) monospace}
+#blocks{display:flex;gap:4px;height:44px;margin:12px 0}
+#blocks i{flex:1;background:var(--gold)}
+#blocks i:last-child{background:var(--sea)}
+.bar{background:#23374e;margin:7px 0 16px;height:22px}
+.bar div{background:var(--gold);height:100%;transform-origin:left;animation:run 1.3s ease-out}
+.bar:last-of-type div{background:var(--sea)}
+@keyframes run{from{transform:scaleX(0)}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--sea)}
+form{display:flex;align-items:center;gap:10px}
+form input{background:transparent;border:none;outline:none;color:var(--ink);font-size:16px}
+@media(max-width:720px){
+body:before{background-position:73% 50%;background-size:auto 100%;filter:brightness(.57)}
+#home p{max-width:310px}
+.split{display:block}#where{display:none}nav button{font-size:11px}nav img{width:35px}
+header{font-size:12px}header button{font-size:12px}
+main{height:calc(100dvh - 136px)}
+article{max-height:98%}#title{cursor:default}#page{font-size:16px}
+}
+@media(max-height:600px){#home{max-height:100%;overflow:auto;padding:16px 0}h1{font-size:48px}h1 br{display:none}h1 br:after{content:" "}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.still *{animation:none!important;transition:none!important}
+@keyframes voice{to{transform:scaleY(.22)}}
