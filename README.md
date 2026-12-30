@@ -1,4 +1,4 @@
-![Zane Ramsey, open-source developer. Linux desktop, developer tools, and local AI.](assets/ramsey-horizon.svg)
+![Zane Ramsey, open-source developer. A riverboat passes the Cincinnati skyline at dusk.](assets/cincinnati.svg)
 
 I’m a software and web developer in Cincinnati. My open-source work includes building Linux desktop tools, improving performance, and debugging local inference.
 
